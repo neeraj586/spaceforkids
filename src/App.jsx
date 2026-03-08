@@ -2,11 +2,38 @@ import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   Rocket, Star, Info, ChevronRight, Globe, Zap, Compass, 
-  Map, BookOpen, Trophy, LayoutGrid, X, ArrowRight, ArrowLeft, Search
+  Map, BookOpen, Trophy, LayoutGrid, X, ArrowRight, ArrowLeft, Search,
+  Sun, Moon, CircleDot, Mountain, Wind, MapPin, Orbit, Ghost
 } from 'lucide-react'
 import { CATEGORIES, LESSONS, CELESTIAL_BODIES } from './constants'
 
 // --- Components ---
+
+const VisualIcon = ({ type, size = 24, color = "white" }) => {
+  const iconMap = {
+    star: <Sun size={size} color={color} />,
+    planet: <Globe size={size} color={color} />,
+    dwarf: <CircleDot size={size} color={color} />,
+    moon: <Moon size={size} color={color} />,
+    asteroid: <Mountain size={size} color={color} />,
+    comet: <Wind size={size} color={color} />,
+    meteor: <Zap size={size} color={color} />,
+    meteorite: <MapPin size={size} color={color} />,
+    galaxy: <Compass size={size} color={color} />,
+    solar_system: <Orbit size={size} color={color} />,
+    sun: <Sun size={size} color={color} />,
+    earth: <Globe size={size} color={color} />,
+    mercurcy: <CircleDot size={size} color={color} />,
+    venus: <CircleDot size={size} color={color} />,
+    mars: <CircleDot size={size} color={color} />,
+    jupiter: <CircleDot size={size} color={color} />,
+    saturn: <Orbit size={size} color={color} />,
+    uranus: <CircleDot size={size} color={color} />,
+    neptune: <CircleDot size={size} color={color} />,
+    pluto: <CircleDot size={size} color={color} />
+  }
+  return iconMap[type] || <Star size={size} color={color} />
+}
 
 const VisualElement = ({ type, size = 60, animated = true }) => {
   const colors = {
@@ -173,8 +200,10 @@ function App() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1rem' }}>
                 {CATEGORIES.map(cat => (
                   <div key={cat.id} className="glass-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <VisualElement type={cat.id} size={40} animated={false} />
-                    <div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '50px', height: '50px', background: 'rgba(255,255,255,0.05)', borderRadius: '12px' }}>
+                      <VisualIcon type={cat.id} size={28} color={cat.color} />
+                    </div>
+                    <div style={{ flex: 1 }}>
                       <h3 style={{ fontSize: '0.85rem', color: cat.color }}>{cat.name}</h3>
                       <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{cat.explanation}</p>
                     </div>
